@@ -1,0 +1,7 @@
+{
+  "name": "Hệ thống Quản lý Người nghiện Ma túy (CMS)",
+  "description": "Hệ thống quản lý hồ sơ người nghiện ma túy tại các cơ sở cai nghiện theo quy định pháp luật Việt Nam (Nghị định 116/2021/NĐ-CP). Hỗ trợ tra cứu CCCD, số hóa hồ sơ và quản lý 5 giai đoạn cai nghiện.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
