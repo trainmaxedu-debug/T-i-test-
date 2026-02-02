@@ -14,7 +14,8 @@ import {
   LaborActivityType,
   LaborStatus,
   ScheduleType,
-  ScheduleStatus
+  ScheduleStatus,
+  ViolationType
 } from './types';
 
 export const PROFILE_TYPE_LABELS = {
@@ -25,19 +26,28 @@ export const PROFILE_TYPE_LABELS = {
 };
 
 export const STAGE_LABELS = {
-  [Stage.TIEP_NHAN]: 'Tiếp nhận',
-  [Stage.DANH_GIA]: 'Đánh giá',
-  [Stage.KE_HOACH]: 'Kế hoạch CN',
-  [Stage.DIEU_TRI]: 'Điều trị cai nghiện',
-  [Stage.PHUC_HOI]: 'Phục hồi & Tái hòa nhập',
+  [Stage.TIEP_NHAN_PHAN_LOAI]: 'Tiếp nhận, phân loại',
+  [Stage.DIEU_TRI_Y_TE]: 'Điều trị cắt cơn, giải độc, y tế',
+  [Stage.GIAO_DUC_PHUC_HOI]: 'Giáo dục, tư vấn phục hồi',
+  [Stage.LAO_DONG_HOC_NGHE]: 'Lao động trị liệu, học nghề',
+  [Stage.CHUAN_BI_REINTEGRATION]: 'Chuẩn bị tái hòa nhập cộng đồng',
 };
 
 export const STAGE_COLORS = {
-  [Stage.TIEP_NHAN]: '#3b82f6', // Blue
-  [Stage.DANH_GIA]: '#8b5cf6', // Violet
-  [Stage.KE_HOACH]: '#06b6d4', // Cyan
-  [Stage.DIEU_TRI]: '#f59e0b', // Amber
-  [Stage.PHUC_HOI]: '#10b981', // Emerald
+  [Stage.TIEP_NHAN_PHAN_LOAI]: '#3b82f6', // Blue
+  [Stage.DIEU_TRI_Y_TE]: '#f43f5e', // Rose
+  [Stage.GIAO_DUC_PHUC_HOI]: '#8b5cf6', // Violet
+  [Stage.LAO_DONG_HOC_NGHE]: '#f59e0b', // Amber
+  [Stage.CHUAN_BI_REINTEGRATION]: '#10b981', // Emerald
+};
+
+export const VIOLATION_TYPE_LABELS = {
+  [ViolationType.BO_HOC]: 'Bỏ học, vắng mặt không phép',
+  [ViolationType.VI_PHAM_LAO_DONG]: 'Vi phạm quy trình lao động',
+  // Fix: Changed VI_PHAM_HANH_VI to VI_PHAM_HAN_VI to match enum definition in types.ts
+  [ViolationType.VI_PHAM_HAN_VI]: 'Gây gổ, mất đoàn kết',
+  [ViolationType.SU_DUNG_TRAI_PHEP]: 'Sử dụng chất cấm trong cơ sở',
+  [ViolationType.KHAC]: 'Vi phạm nội quy khác'
 };
 
 export const STATUS_COLORS = {
@@ -137,7 +147,7 @@ export const COUNSELING_TYPE_LABELS = {
   [CounselingType.KY_NANG_SONG]: 'Kỹ năng sống',
   [CounselingType.TU_VAN_CA_NHAN]: 'Tư vấn cá nhân',
   [CounselingType.TU_VAN_NHOM]: 'Tư vấn nhóm',
-  [CounselingType.VAN_HOA_THE_THAO]: 'Văn hóa, thể thao',
+  [CounselingType.VAN_HOA_THE_THAO]: 'Vanhóa, thể thao',
   [CounselingType.CHUYEN_DE_KHAC]: 'Chuyên đề khác'
 };
 
@@ -217,7 +227,7 @@ export const DIAGNOSTIC_CRITERIA = [
   { id: 'criteria1', label: 'Ham muốn mạnh (thèm muốn khó cưỡng)' },
   { id: 'criteria2', label: 'Khó khăn trong việc kiểm soát (bắt đầu, kết thúc, liều lượng)' },
   { id: 'criteria3', label: 'Dung nạp (tăng liều để đạt hiệu quả)' },
-  { id: 'criteria4', label: 'Thờ ơ với các sở thích khác, dành nhiều thời gian tìm/sử dụng' },
+  { id: 'criteria4', label: 'Thờơ với các sở thích khác, dành nhiều thời gian tìm/sử dụng' },
   { id: 'criteria5', label: 'Tiếp tục sử dụng dù biết hậu quả hại (sức khỏe, công việc)' },
   { id: 'criteria6', label: 'Hội chứng cai (biểu hiện khi ngừng hoặc giảm liều)' }
 ];

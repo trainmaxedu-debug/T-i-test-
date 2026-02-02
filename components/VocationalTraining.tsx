@@ -221,7 +221,7 @@ const VocationalTraining: React.FC<VocationalTrainingProps> = ({
   const [activeTab, setActiveTab] = useState<'classes' | 'students'>('classes');
   const [view, setView] = useState<'list' | 'form' | 'certify'>('list');
   const [editingItem, setEditingItem] = useState<any>(null);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm] = useState('');
   
   // State for Viewing Certificate
   const [viewingCert, setViewingCert] = useState<{isOpen: boolean, enrollment: Enrollment | null}>({
@@ -363,7 +363,21 @@ const VocationalTraining: React.FC<VocationalTrainingProps> = ({
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-all">
-                    <button onClick={() => { setEditingItem(c); setClassForm(c); setView('form'); }} className="p-1.5 hover:bg-blue-50 text-blue-600 rounded"><Edit2 className="w-4 h-4" /></button>
+                    {/* Fix: provide complete object for setClassForm as VocationalClass has optional properties */}
+                    <button onClick={() => { 
+                      setEditingItem(c); 
+                      setClassForm({
+                        ten_lop: c.ten_lop,
+                        loai_nghe: c.loai_nghe,
+                        nguoi_day: c.nguoi_day,
+                        ngay_bat_dau: c.ngay_bat_dau,
+                        ngay_ket_thuc: c.ngay_ket_thuc || '',
+                        so_luong_toi_da: c.so_luong_toi_da,
+                        trang_thai: c.trang_thai,
+                        ghi_chu: c.ghi_chu || ''
+                      }); 
+                      setView('form'); 
+                    }} className="p-1.5 hover:bg-blue-50 text-blue-600 rounded"><Edit2 className="w-4 h-4" /></button>
                     <button onClick={() => onDeleteClass(c.id)} className="p-1.5 hover:bg-red-50 text-red-600 rounded"><Trash2 className="w-4 h-4" /></button>
                   </div>
                 </td>
@@ -512,7 +526,7 @@ const VocationalTraining: React.FC<VocationalTrainingProps> = ({
       </div>
 
       <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
-        <button type="button" onClick={() => setView('list')} className="px-6 py-2 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all">Quay lại</button>
+        <button type="button" onClick={() => setView('list')} className="px-6 py-2 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all">Hủy bỏ</button>
         <button type="submit" className="px-6 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all flex items-center gap-2">
           <FileCheck className="w-4 h-4" /> Phê duyệt & Cấp chứng chỉ
         </button>

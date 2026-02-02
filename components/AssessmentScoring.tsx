@@ -134,7 +134,8 @@ const AssessmentScoring: React.FC<AssessmentScoringProps> = ({ assessments, prof
       loai_danh_gia: a.loai_danh_gia,
       ngay_danh_gia: a.ngay_danh_gia,
       nguoi_danh_gia: a.nguoi_danh_gia,
-      muc_do_nghien_ban_dau: { ...a.muc_do_nghien_ban_dau },
+      // Fix: Cast muc_do_nghien_ban_dau to any to satisfy the inferred state type in formData
+      muc_do_nghien_ban_dau: a.muc_do_nghien_ban_dau as any,
       diem_suc_khoe: a.diem_suc_khoe,
       diem_han_vi: a.diem_han_vi,
       diem_hoc_tap: a.diem_hoc_tap,
